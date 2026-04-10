@@ -1,0 +1,211 @@
+/* RRR Report Page Styles */
+.rrrreport-page {
+  padding: 40px 20px;
+  background: var(--bg-main);
+  min-height: 100vh;
+}
+
+/* Control Bar */
+.rrrreport-controls {
+  max-width: 794px;
+  margin: 0 auto 24px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.rrrreport-controls-left, .rrrreport-controls-right {
+  display: flex;
+  gap: 10px;
+}
+
+.rrrreport-btn-secondary {
+  margin: 0 !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ddd !important;
+  padding: 8px 20px !important;
+  display: flex;
+  align-items: center;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+.rrrreport-btn-primary {
+  margin: 0 !important;
+  background: var(--accent-radium) !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+  padding: 8px 20px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* Report Container */
+.report-content-wrapper {
+  width: 794px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  color: #333;
+  padding: 15px;
+  border: 1px solid #ddd;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.report-header-img {
+  width: 100%;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.report-title-section {
+  text-align: center;
+  margin: 10px 0;
+  font-weight: bold;
+  font-size: 14px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  color: #000;
+}
+
+.report-intro-text {
+  margin: 15px 0;
+  font-size: 12px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  color: #333;
+}
+
+/* Report Table Styles */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.report-section-hdr {
+  background: #d9dee3;
+  padding: 7px 10px;
+  font-weight: bold;
+  font-size: 13.5px;
+  font-family: Arial, sans-serif;
+  color: #000;
+  border-top: 1px solid #bbb;
+  border-bottom: 1px solid #bbb;
+}
+
+.report-cell {
+  border: 1px solid #bbb;
+  padding: 6px 8px;
+  font-family: Arial, sans-serif;
+  color: #000;
+  vertical-align: middle;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.report-label-cell {
+  width: 60%;
+  min-width: 180px;
+}
+
+.report-value-cell {
+  text-align: right;
+  font-weight: 500;
+  min-width: 60px;
+}
+
+.report-multi-label-cell {
+  width: auto;
+  min-width: 180px;
+}
+
+/* PHI Status Colors */
+.phi-badge {
+  text-align: center;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+/* Expert Advice Section */
+.report-advice-box {
+  padding: 10px;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #bbb;
+}
+
+.report-advice-item {
+  margin-bottom: 8px;
+}
+
+.report-advice-notes {
+  font-style: italic;
+  color: #666;
+}
+
+/* Footer Section */
+.report-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  font-size: 12px;
+}
+
+.report-footer-left {
+  width: 60%;
+}
+
+.report-signature-area {
+  border-top: 1px solid #ccc;
+  display: inline-block;
+  padding-top: 5px;
+}
+
+.report-footer-right {
+  text-align: right;
+}
+
+.report-sig-img, .report-stamp-img {
+  width: 120px;
+  margin-bottom: 5px;
+}
+
+/* Loading/Error States */
+.report-loading-screen, .report-error-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-main);
+}
+
+.report-loading-content, .report-error-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.report-error-text {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* Print Utilities */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .report-content-wrapper {
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

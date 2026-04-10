@@ -1,0 +1,153 @@
+.rrr-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 30px;
+  height: 100%;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.rrr-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  width: 100%;
+}
+
+.rrr-form-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0d2e2b;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.rrr-view-history-btn {
+  background: #34d399;
+  color: #064e3b;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.2);
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+}
+
+.rrr-view-history-btn:hover {
+  transform: translateY(-2px);
+  background: #10b981;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+}
+
+.container-form {
+  width: 100%;
+  margin: 0;
+}
+
+/* ───────── REMOVE ALL WRAPPERS ───────── */
+.container-form form,
+.container-form .card,
+.container-form form>div {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+/* ───────── ACTUAL SECTION STYLE ───────── */
+.form-section {
+  border-radius: 22px;
+  padding: 32px; /* Standardize with p-8 */
+  margin-bottom: 28px;
+  width: 100%;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* 🎨 APPLY COLORS ONLY TO REAL SECTIONS */
+.form-section.digester {
+  background: #d4f5ae;
+}
+
+.form-section.section1 {
+  background: #dcf7ea;
+}
+
+.form-section.other {
+  background: #d9ddf4;
+  color: white;
+}
+
+/* ───────── GRID ───────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* ───────── INPUTS ───────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.form-input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.2s ease;
+}
+
+/* HIGHLIGHT NUMBER SPINNERS */
+.form-input::-webkit-inner-spin-button,
+.form-input::-webkit-outer-spin-button {
+  opacity: 1 !important;
+  background: #34d399;
+  height: 24px;
+  cursor: pointer;
+}
+
+.form-input:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.1);
+  outline: none;
+}
+
+/* ───────── REMOVE SUBCARD (IMPORTANT) ───────── */
+.form-subcard {
+  all: unset !important;
+}
+
+/* ───────── REMOVE SUBMIT WRAPPER ───────── */
+.container-form form>div:last-child {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width: 1200px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

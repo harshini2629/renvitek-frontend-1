@@ -1,0 +1,148 @@
+/* ===== index.css ===== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SaaS DESIGN SYSTEM VARIABLES */
+    --color-bg-app: #f6f9fc;
+    --color-bg-card: #ffffff;
+    --color-sidebar: #052e2b; /* DARK GREEN THEME */
+
+    /* LAYOUT & SPACING */
+    --sidebar-width: 256px;
+    --navbar-height: 64px;
+    --z-navbar: 1000;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+
+    /* ANIMATIONS */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+
+    /* RADIUS */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* TYPOGRAPHY */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    --color-primary: #5d87ff;
+    --color-primary-hover: #4b6fd4;
+    
+    --color-accent-blue: #49beff;
+    --color-accent-yellow: #ffae1f;
+    --color-accent-cyan: #13deb9;
+    --color-accent-orange: #fa896b;
+    
+    --color-text-primary: #000000;
+    --color-text-secondary: #333333;
+    
+    --color-border: #e5eaef;
+    
+    --radius-card: 16px;
+    --radius-btn: 10px;
+    --radius-input: 10px;
+
+    /* SHADOWS - MORE PROMINENT */
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-blue: 0 10px 20px -5px rgba(93, 134, 255, 0.25);
+
+    /* DASHBOARD CARD THEMES (BASED ON IMAGE) */
+    --dash-blue-bg: #e0f2fe;
+    --dash-blue-border: #bae6fd;
+    --dash-blue-accent: #0ea5e9;
+
+    --dash-red-bg: #fee2e2;
+    --dash-red-border: #fecaca;
+    --dash-red-accent: #f43f5e;
+
+    --dash-orange-bg: #fff7ed;
+    --dash-orange-border: #ffedd5;
+    --dash-orange-accent: #f97316;
+
+    --dash-green-bg: #f0fdf4;
+    --dash-green-border: #dcfce7;
+    --dash-green-accent: #22c55e;
+
+    --dash-purple-bg: #faf5ff;
+    --dash-purple-border: #f3e8ff;
+    --dash-purple-accent: #a855f7;
+
+    /* MAP TO OLD VARIABLES */
+    --bg-main: var(--color-bg-app);
+    --bg-card: var(--color-bg-card);
+    --text-main: var(--color-text-primary);
+    --text-muted: var(--color-text-secondary);
+    --accent-green: var(--color-primary);
+    --accent-radium: var(--color-accent-blue);
+    --accent-orange: var(--color-accent-yellow);
+    --border-color: var(--color-border);
+    --sidebar-bg: var(--color-sidebar);
+
+    /* REPURPOSE GLASS VARIABLES */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-blur: blur(24px);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --color-success: #10b981;
+    --color-error: #ef4444;
+    --color-warning: #f59e0b;
+    --color-highlight: #34d399;
+    --color-border: #e2e8f0;
+    --color-border-light: rgba(255, 255, 255, 0.1);
+    --color-bg: #ffffff;
+    --color-bg-secondary: #f8fafc;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-btn: #052e2b;
+
+    --color-highlight-soft: rgba(52, 211, 153, 0.15);
+    --color-warning-soft: rgba(245, 158, 11, 0.1);
+    --color-error-soft: rgba(239, 68, 68, 0.1);
+    
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+}
+
+body {
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  opacity: 1;
+  margin-bottom: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}

@@ -1,0 +1,122 @@
+/* Profile Page Styles */
+.profile-container {
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.profile-message {
+  padding: 12px 16px; 
+  border-radius: 12px; 
+  font-size: 0.9rem;
+}
+
+.profile-message.success {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid var(--accent-radium);
+  color: var(--accent-radium);
+}
+
+.profile-message.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #f87171;
+}
+
+.profile-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--accent-radium);
+}
+
+.profile-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.profile-input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-main);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.profile-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .profile-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-table-wrapper {
+  overflow-x: auto;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.profile-table th {
+  padding: 12px 8px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.profile-table td.bold {
+  font-weight: 600;
+}
+
+/* Edit button specifics */
+.btn-edit-details {
+  background: var(--accent-orange) !important;
+  color: #000 !important;
+}
+
+.btn-cancel-edit {
+  background: rgba(255,255,255,0.05) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+}

@@ -1,0 +1,189 @@
+.cbgcritical-report-page {
+  padding: 40px 20px;
+  background: var(--bg-main);
+  min-height: 100vh;
+}
+
+.cbgcritical-report-controls {
+  max-width: 900px;
+  margin: 0 auto 24px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.cbgcritical-report-controls-left, .cbgcritical-report-controls-right {
+  display: flex;
+  gap: 12px;
+}
+
+/* 🧪 Report Container (A4 focused) */
+.report-content-wrapper {
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  color: #000;
+  padding: 20px;
+  border: 1px solid #ddd;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  position: relative;
+}
+
+/* 🏢 Professional Header */
+.report-header-text-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+  margin-bottom: 0px;
+}
+
+.report-header-logo-side {
+  width: auto;
+  margin-bottom: 10px;
+}
+
+.report-header-logo-side img {
+  width: 110px;
+  display: block;
+}
+
+.report-header-info-side {
+  flex: 1;
+  text-align: center;
+  padding-left: 20px;
+}
+
+.company-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1b5e20;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.company-tagline {
+  font-style: italic;
+  font-size: 11px;
+  color: #2e7d32;
+  margin: 2px 0 6px 0;
+}
+
+.company-address {
+  font-size: 10px;
+  line-height: 1.4;
+  color: #333;
+}
+
+/* 🏷️ Section Titles */
+.report-title-strip {
+  background: #263238;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  padding: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.report-section-hdr {
+  background: #cfd8dc;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 12px;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  margin-top: 15px;
+}
+
+/* 📊 Table Styles */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: -1px; /* collapse with section header */
+}
+
+.report-cell {
+  border: 1px solid #78909c;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  color: #000;
+}
+
+.report-header-cell {
+  background: #eceff1;
+  font-weight: 600;
+  width: 30%;
+}
+
+.ideal-range-cell {
+  background: #f5f5f5;
+  text-align: center;
+  font-style: italic;
+  width: 15%;
+  color: #555;
+}
+
+.val-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 🚦 Status Colors */
+.val-in-range {
+  color: #2e7d32 !important;
+}
+
+.val-out-range {
+  color: #d32f2f !important;
+}
+
+/* ✍️ Signatory Section */
+.report-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.signatory-box {
+  position: relative;
+  text-align: center;
+  width: 200px;
+}
+
+.signature-img {
+  width: 120px;
+  position: absolute;
+  top: -30px;
+  left: 40px;
+  opacity: 0.9;
+}
+
+.stamp-img {
+  width: 100px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  opacity: 0.8;
+}
+
+.signatory-name {
+  font-weight: 700;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+/* 📄 Print Optimizations */
+@media print {
+  .no-print { display: none !important; }
+  .cbgcritical-report-page { padding: 0 !important; background: #fff !important; }
+  .report-content-wrapper { box-shadow: none !important; border: none !important; width: 100% !important; padding: 0 !important; }
+  body { background: #fff !important; }
+}

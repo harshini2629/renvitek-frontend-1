@@ -1,0 +1,95 @@
+/* Change Pin Page Styles */
+.changepin-wrapper {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.changepin-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.changepin-title {
+  color: var(--accent-orange);
+}
+
+.changepin-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.changepin-card {
+  padding: 32px;
+}
+
+.pin-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pin-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pin-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  outline: none;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.pin-input.masked {
+  letter-spacing: 0.5em;
+}
+
+.pin-input:focus {
+  border-color: var(--accent-orange);
+}
+
+.pin-toggle-btn {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.pin-toggle-btn:hover {
+  opacity: 1;
+}
+
+.pin-status-msg {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.pin-status-msg.success {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid var(--accent-radium);
+  color: var(--accent-radium);
+}
+
+.pin-status-msg.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #f87171;
+}
+
+.btn-update-pin {
+  margin: 8px 0 0 0;
+  width: 100%;
+  background: var(--accent-green) !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+}
