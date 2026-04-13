@@ -142,22 +142,25 @@ const CBGCriticalHistoryPage = () => {
   const monthStr = selectedMonth.toString().padStart(2, "0");
   const targetPrefix = `${selectedYear}-${monthStr}`;
 
-  const filteredByMonth = data.filter(
-    (item) => item.entry_date && item.entry_date.startsWith(targetPrefix)
-  );
+  // const filteredByMonth = data.filter(
+  //   (item) => item.entry_date && item.entry_date.startsWith(targetPrefix)
+  // );
 
   // Filter by user entered name (ignoring admin who sees all)
   // 🔧 ONLY modified parts
 
   // ─── FIX 3: USER FILTER (DO NOT HIDE DATA) ─────────────────────
-  const filteredData = filteredByMonth.filter(item => {
-    if (user?.is_admin) return true;
-
-    const enteredBy = (item.data_entered_by || "").trim().toLowerCase();
-    const currentUser = (user?.client_name || "").trim().toLowerCase();
-
-    return enteredBy.includes(currentUser); // ✅ FIXED
+  const filteredByMonth = data.filter(item => {
+    if (!item.entry_date) return false;
+    const d = new Date(item.entry_date);
+    return (
+      d.getMonth() + 1 === selectedMonth &&
+      d.getFullYear() === selectedYear
+    );
   });
+
+  const filteredData = filteredByMonth;
+
   const grouped = filteredData.reduce((acc, item) => {
     const d = item.entry_date;
     if (!acc[d]) acc[d] = [];

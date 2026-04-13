@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import Sidebar from './Sidebar';
 import Navbar from './ui/topbar/Navbar';
+import AbbreviationsModal from './ui/AbbreviationsModal';
 import { useDate } from '../context/DateContext';
 
 export default function Layout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isAbbrModalOpen, setIsAbbrModalOpen] = useState(false);
   const { selectedDate, setSelectedDate } = useDate();
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+  const toggleAbbrModal = () => setIsAbbrModalOpen(!isAbbrModalOpen);
 
   return (
     <div className="flex bg-transparent text-[var(--color-text-primary)] min-h-screen overflow-hidden">
@@ -25,11 +28,19 @@ export default function Layout({ children }) {
           isSidebarOpen={isSidebarOpen}
           selectedDate={selectedDate}
           onDateChange={setSelectedDate}
-          onOpenAbbreviations={() => {}} // Can be linked to global state if needed
+          onOpenAbbreviations={toggleAbbrModal}
+        />
+        
+        <AbbreviationsModal 
+          isOpen={isAbbrModalOpen} 
+          onClose={() => setIsAbbrModalOpen(false)} 
         />
         
         {/* Scrollable Content Canvas */}
-        <main className="flex-1 overflow-y-auto bg-transparent p-4 md:p-8">
+        <main 
+          className="flex-1 overflow-y-auto bg-transparent p-4 md:p-8" 
+          style={{ marginTop: 'var(--navbar-height)', height: 'calc(100vh - var(--navbar-height))' }}
+        >
           <div className="max-w-[1600px] h-full space-y-6">
             {children}
           </div>

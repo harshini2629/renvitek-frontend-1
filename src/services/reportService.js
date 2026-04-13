@@ -63,6 +63,14 @@ export const getMonthlyCBGReportData = async (plantId, monthYear) => {
         return allEntries.filter(e => e.entry_date.startsWith(monthYear) && String(e.plant_id) === String(plantId));
     } catch (err) { throw err; }
 };
+
+export const getMonthlyCBGCriticalReportData = async (plantId, monthYear) => {
+    try {
+        const res = await API.get('/api/cbg-critical');
+        const allEntries = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        return allEntries.filter(e => e.entry_date.startsWith(monthYear) && String(e.plant_id) === String(plantId));
+    } catch (err) { throw err; }
+};
 export const getDailyRRRReportData = async (plantId, date) => {
     try {
         const res = await API.get(`/api/rrr?date=${date}&plant_id=${plantId}`);
@@ -74,6 +82,14 @@ export const getDailyRRRReportData = async (plantId, date) => {
 export const getDailyCBGReportData = async (plantId, date) => {
     try {
         const res = await API.get(`/api/cbg?date=${date}&plant_id=${plantId}`);
+        const dataArr = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        return dataArr.filter(e => e.entry_date === date && String(e.plant_id) === String(plantId));
+    } catch (err) { throw err; }
+};
+
+export const getDailyCBGCriticalReportData = async (plantId, date) => {
+    try {
+        const res = await API.get(`/api/cbg-critical?date=${date}&plant_id=${plantId}`);
         const dataArr = Array.isArray(res.data) ? res.data : (res.data?.data || []);
         return dataArr.filter(e => e.entry_date === date && String(e.plant_id) === String(plantId));
     } catch (err) { throw err; }

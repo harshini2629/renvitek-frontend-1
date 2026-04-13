@@ -103,17 +103,7 @@ const CBGFormPage = () => {
 
   return (
     <div className="cbg-form-container">
-      {/* View History Button aligned to top right */}
-      {!id && (
-        <div className="flex justify-end pr-2">
-          <button
-            onClick={() => navigate("/module/cbg/history")}
-            className="cbg-view-history-btn"
-          >
-            View History
-          </button>
-        </div>
-      )}
+
 
       <div className="container-form">
         <EntryForm

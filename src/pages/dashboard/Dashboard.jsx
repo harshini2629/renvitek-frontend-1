@@ -4,6 +4,7 @@ import { useDate } from "../../context/DateContext";
 import {
   getDailyRRRReportData,
   getDailyCBGReportData,
+  getDailyCBGCriticalReportData,
 } from "../../services/reportService";
 import "./Dashboard.css";
 
@@ -13,11 +14,14 @@ export default function Dashboard() {
 
   const [rrrMetrics, setRrrMetrics] = useState({ net_gas: "—", ph: "—", fos_tac: "—" });
   const [cbgMetrics, setCbgMetrics] = useState({ prod: "—", efficiency: "—", power: "—" });
+  const [cbgCriticalMetrics, setCbgCriticalMetrics] = useState({ methane_recovery: "—", sby: "—", sec: "—" });
 
   const [loadingRRR, setLoadingRRR] = useState(false);
   const [loadingCBG, setLoadingCBG] = useState(false);
+  const [loadingCBGCritical, setLoadingCBGCritical] = useState(false);
   const [errorRRR, setErrorRRR] = useState("");
   const [errorCBG, setErrorCBG] = useState("");
+  const [errorCBGCritical, setErrorCBGCritical] = useState("");
 
   const plantId = user?.plant?.id;
 
@@ -101,6 +105,38 @@ export default function Dashboard() {
         setErrorCBG(err.message || "CBG service error");
       } finally {
         setLoadingCBG(false);
+      }
+      
+      // Load CBG Critical
+      setLoadingCBGCritical(true);
+      setErrorCBGCritical("");
+      try {
+        const critEntries = await getDailyCBGCriticalReportData(plantId, selectedDate);
+        if (critEntries.length > 0) {
+          let recoverySum = 0;
+          let sbySum = 0;
+          let secSum = 0;
+          let count = 0;
+
+          critEntries.forEach(e => {
+            recoverySum += Number(e.methane_recovery_efficiency || 0);
+            sbySum += Number(e.biogas_yield_m3_kg_vs || 0);
+            secSum += Number(e.sec || 0);
+            count++;
+          });
+
+          setCbgCriticalMetrics({
+            methane_recovery: count > 0 && recoverySum > 0 ? (recoverySum / count).toFixed(2) + "%" : "—",
+            sby: count > 0 && sbySum > 0 ? (sbySum / count).toFixed(2) : "—",
+            sec: count > 0 && secSum > 0 ? (secSum / count).toFixed(2) : "—",
+          });
+        } else {
+          setCbgCriticalMetrics({ methane_recovery: "—", sby: "—", sec: "—" });
+        }
+      } catch (err) {
+        setErrorCBGCritical(err.message || "CBG Critical service error");
+      } finally {
+        setLoadingCBGCritical(false);
       }
     }
   };
@@ -198,6 +234,41 @@ export default function Dashboard() {
     );
   };
 
+  const renderCBGCritical = () => {
+    if (!user?.access?.cbg) return null;
+
+    const config = [
+      {
+        label: "METHANE RECOVERY",
+        value: cbgCriticalMetrics.methane_recovery,
+        desc: "Efficiency",
+        highlight: true,
+      },
+      {
+        label: "SBY (YIELD)",
+        value: cbgCriticalMetrics.sby,
+        desc: "m³/kg VS",
+      },
+      {
+        label: "SEC",
+        value: cbgCriticalMetrics.sec,
+        desc: "kWh/kg CBG",
+      },
+    ];
+
+    return (
+      <div className="dashboard__module-section">
+        <h2 className="dashboard__module-title">CBG Critical Module</h2>
+
+        {errorCBGCritical ? (
+          <div className="dashboard__alert">{errorCBGCritical}</div>
+        ) : (
+          renderKPIs(config, loadingCBGCritical, "cbg")
+        )}
+      </div>
+    );
+  };
+
   const formattedDate = new Date(selectedDate).toLocaleDateString(
     "en-US",
     {
@@ -223,6 +294,10 @@ export default function Dashboard() {
           <div className="dashboard__divider" />
         )}
         {renderCBG()}
+        {user?.access?.cbg && (
+          <div className="dashboard__divider" />
+        )}
+        {renderCBGCritical()}
       </div>
     </div>
   );

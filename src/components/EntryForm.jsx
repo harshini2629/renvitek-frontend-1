@@ -329,21 +329,34 @@ const EntryForm = ({
       });
 
       if (moduleKey === "cbg" || moduleKey === "cbg-critical") {
-        // 🏛️ Official Database Schema Whitelist (based on cbgValidation.js)
-        const DAILY_SCHEMA_FIELDS = [
+        // 🏛️ Official Database Schema Whitelist (Strictly isolated by module)
+        const DAILY_SCHEMA_FIELDS = moduleKey === "cbg-critical" ? [
           "entry_date", "data_entered_by", "cbg_production", "eb_reading",
-          "ch4_percent_cbg", "co2_percent_cbg", "o2_percent_cbg", 
+          "ch4_percent_cbg", "co2_percent_cbg", "o2_percent_cbg",
           "h2s_ppm_cbg", "n2_percent_cbg", "dewpoint", "calorific_value", "plant_id",
-          "advisory_notes"
+          "advisory_notes", "net_gas_produced", "ch4_percent_raw", "co2_percent_raw",
+          "o2_percent_raw", "h2s_ppm_raw", "n2_percent_raw", "expected_biogas_yield_bgp", "expected_methane_yield_bmp"
+        ] : [
+          "entry_date", "data_entered_by", "cbg_production", "eb_reading",
+          "ch4_percent_cbg", "co2_percent_cbg", "o2_percent_cbg",
+          "h2s_ppm_cbg", "n2_percent_cbg", "dewpoint", "calorific_value", "plant_id",
+          "advisory_notes", "net_gas_produced"
         ];
 
-        const DIGESTER_SCHEMA_FIELDS = [
-          "digester", "ph_of_ds", "temp", "titration_v1", "titration_v2", 
-          "titration_a", "titration_b", "wv_of_ad", "max_fs_capacity_of_ad", 
-          "max_feed_inlet_fi", "ph_of_ptt", "fs_added_to_ptt", "water_added_to_ptt", 
-          "special_culture_added_to_ptt", "water_added_fpt", "rs_added_to_fpt", 
-          "net_gas_produced", "ch4_percent_raw", "co2_percent_raw", 
-          "o2_percent_raw", "h2s_ppm_raw", "n2_percent_raw", "entry_date", "plant_id"
+        const DIGESTER_SCHEMA_FIELDS = moduleKey === "cbg-critical" ? [
+          "digester", "ph_of_ds", "temp", "orp", "titration_v1", "titration_v2",
+          "titration_v3", "titration_v4", "titration_v5",
+          "titration_a", "titration_b", "wv_of_ad", "max_fs_capacity_of_ad",
+          "max_feed_inlet_fi", "ph_of_ptt", "fs_added_to_ptt", "water_added_to_ptt",
+          "special_culture_added_to_ptt", "water_added_fpt", "rs_added_to_fpt",
+          "ph_booster", "expected_biogas_yield_bgp", "expected_methane_yield_bmp",
+          "entry_date", "plant_id"
+        ] : [
+          "digester", "ph_of_ds", "temp", "titration_v1", "titration_v2",
+          "titration_a", "titration_b", "wv_of_ad", "max_fs_capacity_of_ad",
+          "max_feed_inlet_fi", "ph_of_ptt", "fs_added_to_ptt", "water_added_to_ptt",
+          "special_culture_added_to_ptt", "water_added_fpt", "rs_added_to_fpt",
+          "entry_date", "plant_id"
         ];
 
         // 1. Build filtered root payload
@@ -357,10 +370,12 @@ const EntryForm = ({
         // 🛡️ Backend Compliance Layer for Digesters
         // Ensures required calculation inputs are present even if hidden/missing from UI
         const BACKEND_REQUIRED_PER_DIGESTER = [
-          "titration_v1", "titration_v2", "titration_a", "titration_b",
-          "ch4_percent_raw", "co2_percent_raw", "o2_percent_raw", "h2s_ppm_raw", "n2_percent_raw",
-          "net_gas_produced", "ph_of_ds", "temp", "ph_of_ptt", "fs_added_to_ptt",
-          "water_added_to_ptt", "special_culture_added_to_ptt", "water_added_fpt", "rs_added_to_fpt"
+          "titration_v1", "titration_v2",
+          "titration_a", "titration_b",
+          "ph_of_ds", "temp", "ph_of_ptt",
+          "fs_added_to_ptt", "water_added_to_ptt",
+          "special_culture_added_to_ptt",
+          "water_added_fpt", "rs_added_to_fpt"
         ];
 
         // 2. Build filtered digesters array
@@ -391,7 +406,6 @@ const EntryForm = ({
           if (!rawEntry.digester) rawEntry.digester = entry.digester || `Digester ${idx + 1}`;
 
           // 🛡️ THE FIX: Strict Schema Whitelist Filter
-          // Filter out fields like 'orp' or 'ph_booster' that are not in the database schema
           const filtered = {};
           if (rawEntry.id) filtered.id = rawEntry.id;
           DIGESTER_SCHEMA_FIELDS.forEach(key => {
@@ -525,9 +539,20 @@ const EntryForm = ({
 
   return (
     <form className="flex flex-col gap-6" onSubmit={handleSubmit} ref={formRef}>
-      <h2 className="text-2xl font-bold text-[var(--color-text-primary)] border-b border-[var(--color-border)] pb-6 mb-4">
-        {moduleKey === "cbg" ? "CBG Data Entry" : (moduleKey?.toUpperCase() + " Data Entry")}
-      </h2>
+      <div className="flex justify-between items-center border-b border-[var(--color-border)] pb-6 mb-4">
+        <h2 className="text-2xl font-bold text-[var(--color-text-primary)] m-0">
+          {moduleKey === "cbg" ? "CBG Data Entry" : (moduleKey?.toUpperCase() + " Data Entry")}
+        </h2>
+        {!editId && (
+          <button
+            type="button"
+            onClick={() => navigate(`/module/${moduleKey}/history`)}
+            className="bg-[#f59e0b] text-white hover:bg-[#d97706] px-5 py-2 font-bold shadow-md rounded-lg transition-all"
+          >
+            View History
+          </button>
+        )}
+      </div>
 
       {effectiveTopGlobal.length > 0 && (
         <div className="backdrop-blur-md rounded-2xl border border-white/40 p-8 shadow-md">

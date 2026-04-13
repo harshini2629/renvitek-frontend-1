@@ -87,19 +87,7 @@ const RRRFormPage = () => {
 
   return (
     <div className="rrr-form-container">
-      {/* TOP HEADER */}
-      <div className="rrr-form-header">
-        <h1 className="rrr-form-title">RRR Entry</h1>
 
-        {!id && (
-          <button
-            onClick={() => navigate("/module/rrr/history")}
-            className="rrr-view-history-btn"
-          >
-            View History
-          </button>
-        )}
-      </div>
 
       {/* UNIFIED FORM WRAPPER */}
       <div className="container-form">

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { getMonthlyRRRReport, getMonthlyCBGReport, getMonthlyRRRReportData, getMonthlyCBGReportData } from '../../services/reportService';
+import { getMonthlyRRRReport, getMonthlyCBGReport, getMonthlyRRRReportData, getMonthlyCBGReportData, getMonthlyCBGCriticalReportData } from '../../services/reportService';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import './Visuals.css';
 
@@ -45,6 +45,8 @@ export default function Visuals() {
                 let rawData;
                 if (activeTab === 'rrr') {
                     rawData = await getMonthlyRRRReportData(plantId, monthFilter);
+                } else if (activeTab === 'cbg_critical') {
+                    rawData = await getMonthlyCBGCriticalReportData(plantId, monthFilter);
                 } else {
                     rawData = await getMonthlyCBGReportData(plantId, monthFilter);
                 }
@@ -89,7 +91,11 @@ export default function Visuals() {
                 const months = Array.from({ length: 12 }, (_, i) => `${currentYear}-${String(i + 1).padStart(2, '0')}`);
                 
                 const yearlyResults = await Promise.all(
-                  months.map(m => activeTab === 'rrr' ? getMonthlyRRRReportData(plantId, m) : getMonthlyCBGReportData(plantId, m))
+                  months.map(m => {
+                      if (activeTab === 'rrr') return getMonthlyRRRReportData(plantId, m);
+                      if (activeTab === 'cbg_critical') return getMonthlyCBGCriticalReportData(plantId, m);
+                      return getMonthlyCBGReportData(plantId, m);
+                  })
                 );
 
                 const annualAverages = yearlyResults.map((resData, mIdx) => {
@@ -257,6 +263,14 @@ export default function Visuals() {
                         onClick={() => setActiveTab('cbg')}
                     >
                         CBG Reports
+                    </button>
+                )}
+                {user?.access?.cbg_critical && (
+                    <button
+                        className={`visuals__tab ${activeTab === 'cbg_critical' ? 'visuals__tab--active' : ''}`}
+                        onClick={() => setActiveTab('cbg_critical')}
+                    >
+                        CBG-Critical Reports
                     </button>
                 )}
             </div>

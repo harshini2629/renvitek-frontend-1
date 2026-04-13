@@ -1,8 +1,7 @@
 import axios from "axios"
 
 const API = axios.create({
-  // baseURL: "https://meuniare-dawn-perfidious.ngrok-free.dev"
-  baseURL:"http://localhost:5000",
+  baseURL: "https://meuniare-dawn-perfidious.ngrok-free.dev",
   headers: {
     "ngrok-skip-browser-warning": "true"
   }

@@ -1,189 +1,193 @@
-.cbgcritical-report-page {
-  padding: 40px 20px;
-  background: var(--bg-main);
+/* ═══════════════════════════════════════════════════════ */
+/* CBG-Critical Report Page CSS                           */
+/* ═══════════════════════════════════════════════════════ */
+
+/* ── Page Shell ── */
+.crit-report-page {
+  padding: 32px 20px;
+  background: var(--bg-main, #f5f7fa);
   min-height: 100vh;
 }
 
-.cbgcritical-report-controls {
-  max-width: 900px;
+/* ── Control Bar ── */
+.crit-controls {
+  max-width: 794px;
   margin: 0 auto 24px auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 20px;
 }
+.crit-controls-left, .crit-controls-right { display: flex; gap: 10px; }
 
-.cbgcritical-report-controls-left, .cbgcritical-report-controls-right {
-  display: flex;
-  gap: 12px;
+.crit-btn-secondary {
+  margin: 0 !important;
+  background: #ffffff !important;
+  color: #000 !important;
+  border: 1px solid #ddd !important;
+  padding: 8px 18px !important;
+  display: flex; align-items: center;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.crit-btn-primary {
+  margin: 0 !important;
+  background: var(--accent-orange, #f59e0b) !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+  padding: 8px 18px !important;
+  display: flex; align-items: center;
 }
 
-/* 🧪 Report Container (A4 focused) */
-.report-content-wrapper {
-  width: 900px;
+/* ── Report Wrapper ── */
+.crit-report-wrapper {
+  width: 794px;
   max-width: 100%;
   margin: 0 auto;
   background: #fff;
-  color: #000;
-  padding: 20px;
-  border: 1px solid #ddd;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  color: #111;
+  padding: 0 0 20px 0;
+  border: 1px solid #ccc;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
   font-family: 'Segoe UI', Arial, sans-serif;
-  position: relative;
+  font-size: 11.5px;
 }
 
-/* 🏢 Professional Header */
-.report-header-text-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid #000;
-  padding-bottom: 10px;
-  margin-bottom: 0px;
-}
-
-.report-header-logo-side {
-  width: auto;
-  margin-bottom: 10px;
-}
-
-.report-header-logo-side img {
-  width: 110px;
+/* ── Header Image ── */
+.crit-header-img {
+  width: 100%;
   display: block;
 }
 
-.report-header-info-side {
-  flex: 1;
-  text-align: center;
-  padding-left: 20px;
-}
-
-.company-name {
-  font-size: 24px;
-  font-weight: 800;
-  color: #1b5e20;
-  margin: 0;
-  letter-spacing: 1px;
-}
-
-.company-tagline {
-  font-style: italic;
-  font-size: 11px;
-  color: #2e7d32;
-  margin: 2px 0 6px 0;
-}
-
-.company-address {
-  font-size: 10px;
-  line-height: 1.4;
-  color: #333;
-}
-
-/* 🏷️ Section Titles */
-.report-title-strip {
-  background: #263238;
+/* ── Report Title Bar ── */
+.crit-title-bar {
+  background: #2c3e50;
   color: #fff;
   text-align: center;
-  font-weight: bold;
-  padding: 8px;
-  font-size: 14px;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-}
-
-.report-section-hdr {
-  background: #cfd8dc;
-  padding: 6px 10px;
   font-weight: 700;
-  font-size: 12px;
-  border-top: 1px solid #000;
-  border-bottom: 1px solid #000;
-  margin-top: 15px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding: 9px 10px;
+  border-top: 2px solid #1a252f;
+  border-bottom: 2px solid #1a252f;
 }
 
-/* 📊 Table Styles */
-.report-table {
+/* ── Section Headers ── */
+.crit-section-hdr {
+  background: #d9dee3;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-top: 1px solid #888;
+  border-bottom: 1px solid #888;
+  margin-top: 0;
+  color: #111;
+}
+
+/* ── Base Table ── */
+.crit-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: -1px; /* collapse with section header */
+  table-layout: fixed;
 }
 
-.report-cell {
-  border: 1px solid #78909c;
-  padding: 5px 8px;
+/* ── Cells ── */
+.crit-cell {
+  border: 1px solid #999;
+  padding: 5px 7px;
+  font-size: 11px;
+  word-wrap: break-word;
+  color: #111;
+  vertical-align: middle;
+}
+
+/* Label / header cells */
+.crit-hdr-cell {
+  font-weight: 600;
+  background: #f4f4f4;
+}
+
+/* Ideal Range column cell */
+.crit-ideal-cell {
+  background: #eef2f5;
+  text-align: center;
   font-size: 10.5px;
-  color: #000;
+  color: #444;
 }
 
-.report-header-cell {
-  background: #eceff1;
-  font-weight: 600;
-  width: 30%;
-}
-
-.ideal-range-cell {
-  background: #f5f5f5;
+/* Column header row (Parameter / Ideal Range / Digester names) */
+.crit-col-hdr-row td {
+  background: #e6ecf5;
+  font-weight: 700;
   text-align: center;
-  font-style: italic;
-  width: 15%;
-  color: #555;
+  border: 1px solid #999;
+  padding: 5px 7px;
+  font-size: 11px;
 }
+.crit-col-hdr-row td:first-child { text-align: left; }
 
-.val-cell {
+/* Digester name header cell */
+.crit-digester-hdr {
+  font-weight: 700;
   text-align: center;
-  font-weight: 600;
 }
 
-/* 🚦 Status Colors */
-.val-in-range {
-  color: #2e7d32 !important;
+/* ── Expert Advisory Box ── */
+.crit-advice-box {
+  padding: 10px 14px;
+  font-size: 11.5px;
+  border: 1px solid #999;
+  border-top: none;
+  min-height: 50px;
+  color: #111;
+  line-height: 1.7;
 }
 
-.val-out-range {
-  color: #d32f2f !important;
-}
-
-/* ✍️ Signatory Section */
-.report-footer {
+/* ── Footer ── */
+.crit-footer {
   display: flex;
   justify-content: space-between;
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid #ddd;
+  align-items: flex-end;
+  margin-top: 30px;
+  padding: 10px 15px 5px 15px;
+  font-size: 11px;
+  border-top: 1px solid #ccc;
 }
+.crit-footer-left { line-height: 1.6; }
+.crit-footer-right { text-align: right; }
 
-.signatory-box {
-  position: relative;
-  text-align: center;
-  width: 200px;
+.crit-sig-img  { width: 110px; margin-bottom: -5px; }
+.crit-stamp-img { width: 90px; }
+
+/* ── States ── */
+.report-loading-screen,
+.report-error-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-main, #f5f7fa);
 }
+.report-loading-content,
+.report-error-content { text-align: center; max-width: 400px; }
+.report-error-text { color: #ef4444; font-weight: 600; }
 
-.signature-img {
-  width: 120px;
-  position: absolute;
-  top: -30px;
-  left: 40px;
-  opacity: 0.9;
-}
-
-.stamp-img {
-  width: 100px;
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  opacity: 0.8;
-}
-
-.signatory-name {
-  font-weight: 700;
-  font-size: 12px;
-  margin-top: 40px;
-}
-
-/* 📄 Print Optimizations */
+/* ── Print ── */
 @media print {
   .no-print { display: none !important; }
-  .cbgcritical-report-page { padding: 0 !important; background: #fff !important; }
-  .report-content-wrapper { box-shadow: none !important; border: none !important; width: 100% !important; padding: 0 !important; }
+  .crit-report-page { padding: 0; background: #fff; }
+  .crit-report-wrapper {
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
   body { background: #fff !important; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .crit-report-wrapper { width: 100%; }
+  .crit-cell { font-size: 10px; padding: 4px 5px; }
 }
