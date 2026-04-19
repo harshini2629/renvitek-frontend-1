@@ -4,8 +4,22 @@
   gap: 2rem;
   padding: 30px;
   height: 100%;
-  overflow-y: auto;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  background: var(--color-bg-app);
+}
+
+.form-section.digester,
+.form-section.section1,
+.form-section.other {
+  border-radius: 20px !important;
+  transition: all var(--transition-base) !important;
+}
+
+.form-section.digester:hover,
+.form-section.section1:hover,
+.form-section.other:hover {
+  border-color: var(--accent) !important;
+  box-shadow: var(--shadow-md), var(--shadow-radium) !important;
+  transform: translateY(-2px);
 }
 
 .rrr-form-header {
@@ -19,7 +33,7 @@
 .rrr-form-title {
   font-size: 1.8rem;
   font-weight: 800;
-  color: #0d2e2b;
+  color: #064e3b;
   margin: 0;
   letter-spacing: -0.02em;
 }
@@ -31,7 +45,7 @@
   padding: 10px 20px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(52, 211, 153, 0.2);
-  transition: all 0.2s ease;
+  transition: none;
   font-size: 0.9rem;
   border: none;
   cursor: pointer;
@@ -61,56 +75,68 @@
 
 /* ───────── ACTUAL SECTION STYLE ───────── */
 .form-section {
-  border-radius: 22px;
-  padding: 32px; /* Standardize with p-8 */
-  margin-bottom: 28px;
   width: 100%;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 32px;
 }
 
-/* 🎨 APPLY COLORS ONLY TO REAL SECTIONS */
-.form-section.digester {
-  background: #d4f5ae;
+/* Ensure glass-cards/section-cards in RRR are transparent wrappers only */
+.glass-card,
+.section-card {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
 }
 
-.form-section.section1 {
-  background: #dcf7ea;
+/* 🎨 APPLY COLORS AND CARD STYLES TO INDIVIDUAL SECTIONS */
+.form-section.digester,
+.form-section.section1,
+.form-section.other {
+  background: #ffffff !important;
+  padding: 30px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(5, 150, 105, 0.1) !important;
+  box-shadow: var(--shadow-sm), 0 10px 30px -15px rgba(0, 0, 0, 0.05) !important;
+  text-align: left;
 }
 
 .form-section.other {
-  background: #d9ddf4;
-  color: white;
+  color: #064e3b;
 }
 
 /* ───────── GRID ───────── */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 /* ───────── INPUTS ───────── */
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .form-label {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 800;
+  color: #064e3b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
 }
 
 .form-input {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #d1d5db;
-  background: rgba(255, 255, 255, 0.9);
-  transition: all 0.2s ease;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(5, 150, 105, 0.1);
+  background: var(--color-bg-app) !important;
+  color: #064e3b;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* HIGHLIGHT NUMBER SPINNERS */
@@ -149,5 +175,28 @@
 @media (max-width: 768px) {
   .form-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .report-container {
+    page-break-inside: avoid;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
   }
 }

@@ -8,8 +8,8 @@ const Card = ({ children, className = '', title, action, noPadding = false, ...p
     >
       {(title || action) && (
         <div className="px-6 py-4 border-b border-[var(--border-color)] flex justify-between items-center bg-[rgba(255,255,255,0.02)]">
-          {title && <h3 className="text-lg font-semibold text-[var(--text-main)] m-0 flex items-center gap-2">
-            <div className="w-1.5 h-4 bg-[var(--accent-orange)] rounded-full"></div>
+          {title && <h3 className="text-base font-bold text-[var(--green-darkest)] m-0 flex items-center gap-2 tracking-tight">
+            <div className="w-1.5 h-4 bg-[var(--green-primary)] rounded-full"></div>
             {title}
           </h3>}
           {action && <div>{action}</div>}

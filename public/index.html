@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // 🔇 HARD-SILENCE ResizeObserver loop errors (React Dev Overlay prevention)
+      window.addEventListener('error', function(e) {
+        if (e.message && (e.message.indexOf('ResizeObserver') !== -1 || e.message.indexOf('loop limit exceeded') !== -1)) {
+          e.stopImmediatePropagation();
+          // Target the specific overlay injected by Webpack/CRA
+          var overlay = document.getElementById('webpack-dev-server-client-overlay');
+          if (overlay) overlay.style.display = 'none';
+          var overlayDiv = document.getElementById('webpack-dev-server-client-overlay-div');
+          if (overlayDiv) overlayDiv.style.display = 'none';
+        }
+      }, true);
+    </script>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />

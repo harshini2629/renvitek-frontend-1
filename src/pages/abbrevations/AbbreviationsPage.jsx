@@ -1,16 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from "react";
 import Sidebar from "../../components/Sidebar";
 import { useAbbreviations } from "../../context/AbbreviationsContext";
 import "./AbbreviationsPage.css";
 
 export default function AbbreviationsPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [search, setSearch] = useState('');
-  const { abbreviations } = useAbbreviations();
+  const [search, setSearch] = useState("");
+  const { abbreviations, loadAbbreviations, loading, error } = useAbbreviations();
+
+  useEffect(() => {
+    loadAbbreviations();
+  }, [loadAbbreviations]);
 
   const list = Array.isArray(abbreviations) ? abbreviations : [];
 
-  const filtered = list.filter(item =>
+  const filtered = list.filter((item) =>
     item.abbreviation?.toLowerCase().includes(search.toLowerCase()) ||
     item.meaning?.toLowerCase().includes(search.toLowerCase())
   );
@@ -22,10 +26,8 @@ export default function AbbreviationsPage() {
         onMouseEnter={() => setSidebarOpen(true)}
         onMouseLeave={() => setSidebarOpen(false)}
       />
-      <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-16'} overflow-y-auto`}>
+      <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? "ml-64" : "ml-16"} overflow-y-auto`}>
         <div className="p-8 max-w-4xl mx-auto">
-
-          {/* Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2 abbr-page-title">
               Abbreviations Reference
@@ -33,31 +35,39 @@ export default function AbbreviationsPage() {
             <p className="abbr-page-subtitle">Glossary of terms used across the platform</p>
           </div>
 
-          {/* Search */}
           <div className="abbr-search-container">
             <svg
               className="abbr-search-icon"
               fill="none" viewBox="0 0 24 24" stroke="currentColor"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
             </svg>
             <input
               type="text"
-              placeholder="Search abbreviation or meaning…"
+              placeholder="Search abbreviation or meaning..."
               value={search}
-              onChange={e => setSearch(e.target.value)}
+              onChange={(e) => setSearch(e.target.value)}
               className="abbr-search-input"
             />
           </div>
 
-          {/* Table Card */}
           <div className="glass-panel abbr-table-card">
-            {!Array.isArray(abbreviations) ? (
+            {loading ? (
               <div className="loading-container">
                 <div className="flex flex-col items-center gap-3 opacity-50">
                   <div className="loading-spinner"></div>
-                  <span className="text-sm">Loading abbreviations…</span>
+                  <span className="text-sm">Loading abbreviations...</span>
+                </div>
+              </div>
+            ) : error ? (
+              <div className="loading-container">
+                <div className="flex flex-col items-center gap-3 opacity-70">
+                  <span className="text-sm">{error}</span>
                 </div>
               </div>
             ) : (
@@ -94,13 +104,11 @@ export default function AbbreviationsPage() {
             )}
           </div>
 
-          {/* Count footer */}
           {list.length > 0 && (
             <p className="abbr-footer">
               {filtered.length} OF {list.length} GLOSSARY ENTRIES
             </p>
           )}
-
         </div>
       </main>
     </div>

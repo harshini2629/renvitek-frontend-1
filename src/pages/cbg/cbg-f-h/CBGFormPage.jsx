@@ -1,39 +1,40 @@
 import EntryForm from "../../../components/EntryForm";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import "./CBGFormPage.css";
 
 const topGlobalFields = [
   { name: "data_entered_by", label: "Data Entered By", type: "text", readOnly: false, autoFillKey: "data_entered_by", placeholder: "e.g. Mahesh" },
   { name: "entry_date", label: "Date", type: "date" },
+
 ];
 
 const bottomGlobalFields = [
-  { name: "cbg_production", label: "CBG Production (Kg)", placeholder: "250" },
-  { name: "eb_reading", label: "EB Reading (kWh)", placeholder: "5000" },
-  { name: "net_gas_produced", label: "Net Gas Produced (m³)", placeholder: "120" },
+  { name: "cbg_production", label: "CBG Production (Kg)", placeholder: "e.g: 250" },
+  { name: "eb_reading", label: "EB Reading (kWh)", placeholder: "e.g: 5000" },
+  { name: "net_gas_produced", label: "Net Gas Produced (m³)", placeholder: "e.g: 120" },
 
   // Raw Biogas Composition group (Global)
   {
     group: "Raw Biogas Composition",
     fields: [
-      { name: "ch4_percent_raw", label: "CH4 % (Raw)", placeholder: "60" },
-      { name: "co2_percent_raw", label: "CO2 % (Raw)", placeholder: "37" },
-      { name: "o2_percent_raw", label: "O2 % (Raw)", placeholder: "0.3" },
-      { name: "h2s_ppm_raw", label: "H2S ppm (Raw)", placeholder: "0.2" },
-      { name: "n2_percent_raw", label: "N2 % (Raw)", placeholder: "2.5" },
+      { name: "ch4_percent_raw", label: "CH4 % (Raw)", placeholder: "e.g: 60" },
+      { name: "co2_percent_raw", label: "CO2 % (Raw)", placeholder: "e.g: 37" },
+      { name: "o2_percent_raw", label: "O2 % (Raw)", placeholder: "e.g: 0.3" },
+      { name: "h2s_ppm_raw", label: "H2S ppm (Raw)", placeholder: "e.g: 0.2" },
+      { name: "n2_percent_raw", label: "N2 % (Raw)", placeholder: "e.g: 2.5" },
     ]
   },
 
   {
     group: "CBG Composition",
     fields: [
-      { name: "ch4_percent_cbg", label: "CH4 % (CBG)", placeholder: "96" },
-      { name: "co2_percent_cbg", label: "CO2 % (CBG)", placeholder: "1.5" },
-      { name: "o2_percent_cbg", label: "O2 % (CBG)", placeholder: "0.2" },
-      { name: "h2s_ppm_cbg", label: "H2S ppm (CBG)", placeholder: "5" },
-      { name: "n2_percent_cbg", label: "N2 % (CBG)", placeholder: "2.3" },
-      { name: "dewpoint", label: "Dew Point", placeholder: "-65" },
-      { name: "calorific_value", label: "Calorific Value", placeholder: "20" },
+      { name: "ch4_percent_cbg", label: "CH4 % (CBG)", placeholder: "e.g: 96" },
+      { name: "co2_percent_cbg", label: "CO2 % (CBG)", placeholder: "e.g: 1.5" },
+      { name: "o2_percent_cbg", label: "O2 % (CBG)", placeholder: "e.g: 0.2" },
+      { name: "h2s_ppm_cbg", label: "H2S ppm (CBG)", placeholder: "e.g: 5" },
+      { name: "n2_percent_cbg", label: "N2 % (CBG)", placeholder: "e.g: 2.3" },
+      { name: "dewpoint", label: "Dew Point", placeholder: "e.g: -65" },
+      { name: "calorific_value", label: "Calorific Value", placeholder: "e.g: 20" },
     ]
   }
 ];
@@ -54,8 +55,8 @@ const entryFields = [
   {
     section: "Measurements",
     fields: [
-      { name: "ph_of_ds", label: "pH of DS", placeholder: "7.2" },
-      { name: "temp", label: "Temperature (°C)", placeholder: "25" },
+      { name: "ph_of_ds", label: "pH of DS", placeholder: "e.g: 7.2" },
+      { name: "temp", label: "Temperature (°C)", placeholder: "e.g: 25" },
     ],
   },
 
@@ -67,16 +68,16 @@ const entryFields = [
         container: true,
         title: "Titration I",
         fields: [
-          { name: "titration_v1", label: "V1", placeholder: "13.5" },
-          { name: "titration_v2", label: "V2", placeholder: "15.3" },
+          { name: "titration_v1", label: "V1", placeholder: "e.g: 13.5" },
+          { name: "titration_v2", label: "V2", placeholder: "e.g: 15.3" },
         ],
       },
       {
         container: true,
         title: "Titration II",
         fields: [
-          { name: "titration_a", label: "A", placeholder: "13.8" },
-          { name: "titration_b", label: "B", placeholder: "7.4" },
+          { name: "titration_a", label: "A", placeholder: "e.g: 13.8" },
+          { name: "titration_b", label: "B", placeholder: "e.g: 7.4" },
         ],
       },
     ],
@@ -86,25 +87,22 @@ const entryFields = [
   {
     section: "Post-Treatment & Yield",
     fields: [
-      { name: "ph_of_ptt", label: "pH of PTT", placeholder: "4.5" },
-      { name: "fs_added_to_ptt", label: "FS Added to PTT", placeholder: "100" },
-      { name: "water_added_to_ptt", label: "Water to PTT", placeholder: "750" },
-      { name: "special_culture_added_to_ptt", label: "Special Culture to PTT", placeholder: "100" },
-      { name: "water_added_fpt", label: "Water to FPT", placeholder: "0" },
-      { name: "rs_added_to_fpt", label: "RS to FPT", placeholder: "1000" },
+      { name: "ph_of_ptt", label: "pH of PTT", placeholder: "e.g: 4.5" },
+      { name: "fs_added_to_ptt", label: "FS Added to PTT", placeholder: "e.g: 100" },
+      { name: "water_added_to_ptt", label: "Water to PTT", placeholder: "e.g: 750" },
+      { name: "special_culture_added_to_ptt", label: "Special Culture to PTT", placeholder: "e.g: 100" },
+      { name: "water_added_fpt", label: "Water to FPT", placeholder: "e.g: 0" },
+      { name: "rs_added_to_fpt", label: "RS to FPT", placeholder: "e.g: 1000" },
     ],
   },
 ];
 
 const CBGFormPage = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
 
 
   return (
     <div className="cbg-form-container">
-
-
       <div className="container-form">
         <EntryForm
           topGlobalFields={topGlobalFields}

@@ -1,5 +1,5 @@
-/* ═══════════════════════════════════════════════════════ */
-/* CBG-Critical Report Page CSS                           */
+═══════════════════════════════════════════════════════
+/* CBG-Critical Report Page CSS (Iframe Optimized)        */
 /* ═══════════════════════════════════════════════════════ */
 
 /* ── Page Shell ── */
@@ -11,14 +11,20 @@
 
 /* ── Control Bar ── */
 .crit-controls {
-  max-width: 794px;
+  max-width: 850px;
+  /* Slightly wider for the iframe container */
   margin: 0 auto 24px auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 20px;
 }
-.crit-controls-left, .crit-controls-right { display: flex; gap: 10px; }
+
+.crit-controls-left,
+.crit-controls-right {
+  display: flex;
+  gap: 10px;
+}
 
 .crit-btn-secondary {
   margin: 0 !important;
@@ -26,138 +32,41 @@
   color: #000 !important;
   border: 1px solid #ddd !important;
   padding: 8px 18px !important;
-  display: flex; align-items: center;
+  display: flex;
+  align-items: center;
   border-radius: 8px !important;
   font-weight: 600 !important;
 }
+
 .crit-btn-primary {
   margin: 0 !important;
   background: var(--accent-orange, #f59e0b) !important;
   color: #000 !important;
   font-weight: 700 !important;
   padding: 8px 18px !important;
-  display: flex; align-items: center;
+  display: flex;
+  align-items: center;
 }
 
-/* ── Report Wrapper ── */
-.crit-report-wrapper {
-  width: 794px;
-  max-width: 100%;
+/* ── Iframe Wrapper ── */
+.crit-report-iframe-wrapper {
+  max-width: 800px;
   margin: 0 auto;
   background: #fff;
-  color: #111;
-  padding: 0 0 20px 0;
-  border: 1px solid #ccc;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-  font-family: 'Segoe UI', Arial, sans-serif;
-  font-size: 11.5px;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  border: 1px solid #ddd;
 }
 
-/* ── Header Image ── */
-.crit-header-img {
+.crit-report-iframe {
   width: 100%;
+  min-height: 800px;
+  /* Fallback min height */
+  border: none;
   display: block;
+  background: #fff;
 }
-
-/* ── Report Title Bar ── */
-.crit-title-bar {
-  background: #2c3e50;
-  color: #fff;
-  text-align: center;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  padding: 9px 10px;
-  border-top: 2px solid #1a252f;
-  border-bottom: 2px solid #1a252f;
-}
-
-/* ── Section Headers ── */
-.crit-section-hdr {
-  background: #d9dee3;
-  font-weight: 700;
-  font-size: 11.5px;
-  padding: 5px 10px;
-  border-top: 1px solid #888;
-  border-bottom: 1px solid #888;
-  margin-top: 0;
-  color: #111;
-}
-
-/* ── Base Table ── */
-.crit-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-/* ── Cells ── */
-.crit-cell {
-  border: 1px solid #999;
-  padding: 5px 7px;
-  font-size: 11px;
-  word-wrap: break-word;
-  color: #111;
-  vertical-align: middle;
-}
-
-/* Label / header cells */
-.crit-hdr-cell {
-  font-weight: 600;
-  background: #f4f4f4;
-}
-
-/* Ideal Range column cell */
-.crit-ideal-cell {
-  background: #eef2f5;
-  text-align: center;
-  font-size: 10.5px;
-  color: #444;
-}
-
-/* Column header row (Parameter / Ideal Range / Digester names) */
-.crit-col-hdr-row td {
-  background: #e6ecf5;
-  font-weight: 700;
-  text-align: center;
-  border: 1px solid #999;
-  padding: 5px 7px;
-  font-size: 11px;
-}
-.crit-col-hdr-row td:first-child { text-align: left; }
-
-/* Digester name header cell */
-.crit-digester-hdr {
-  font-weight: 700;
-  text-align: center;
-}
-
-/* ── Expert Advisory Box ── */
-.crit-advice-box {
-  padding: 10px 14px;
-  font-size: 11.5px;
-  border: 1px solid #999;
-  border-top: none;
-  min-height: 50px;
-  color: #111;
-  line-height: 1.7;
-}
-
-/* ── Footer ── */
-.crit-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-top: 30px;
-  padding: 10px 15px 5px 15px;
-  font-size: 11px;
-  border-top: 1px solid #ccc;
-}
-.crit-footer-left { line-height: 1.6; }
-.crit-footer-right { text-align: right; }
-
-.crit-sig-img  { width: 110px; margin-bottom: -5px; }
-.crit-stamp-img { width: 90px; }
 
 /* ── States ── */
 .report-loading-screen,
@@ -168,26 +77,36 @@
   height: 100vh;
   background: var(--bg-main, #f5f7fa);
 }
+
 .report-loading-content,
-.report-error-content { text-align: center; max-width: 400px; }
-.report-error-text { color: #ef4444; font-weight: 600; }
+.report-error-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.report-error-text {
+  color: #ef4444;
+  font-weight: 600;
+}
 
 /* ── Print ── */
 @media print {
-  .no-print { display: none !important; }
-  .crit-report-page { padding: 0; background: #fff; }
-  .crit-report-wrapper {
-    border: none !important;
-    box-shadow: none !important;
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important;
+  .no-print {
+    display: none !important;
   }
-  body { background: #fff !important; }
-}
 
-/* ── Responsive ── */
-@media (max-width: 860px) {
-  .crit-report-wrapper { width: 100%; }
-  .crit-cell { font-size: 10px; padding: 4px 5px; }
+  .crit-report-page {
+    padding: 0;
+    background: #fff;
+  }
+
+  .crit-report-iframe-wrapper {
+    box-shadow: none;
+    border: none;
+    max-width: none;
+  }
+
+  .crit-report-iframe {
+    height: auto !important;
+  }
 }

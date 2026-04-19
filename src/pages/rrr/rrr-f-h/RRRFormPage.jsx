@@ -1,5 +1,5 @@
 import EntryForm from "../../../components/EntryForm";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import "./RRRFormPage.css";
 
 const globalFields = [
@@ -12,6 +12,7 @@ const globalFields = [
     placeholder: "e.g. Vijju",
   },
   { name: "entry_date", label: "Date", type: "date" },
+
 ];
 
 const entryFields = [
@@ -32,7 +33,7 @@ const entryFields = [
     className: "form-section section1",
     gridClass: "form-grid",
     fields: [
-      { name: "ph_of_ds", label: "pH of DS" },
+      { name: "ph_of_ds", label: "pH of AD", placeholder: "13.5" },
     ],
   },
 
@@ -70,19 +71,18 @@ const entryFields = [
     className: "form-section other",
     gridClass: "form-grid",
     fields: [
-      { name: "ph_of_ptt", label: "pH of PTT" },
-      { name: "fs_added_to_ptt_kg_d", label: "Feed Added (kg/day)", placeholder: "100" },
-      { name: "water_added_to_ptt_l", label: "Water Added to PTT (L)", placeholder: "200" },
-      { name: "special_culture_added_to_ptt_l", label: "Special Culture (L)", placeholder: "0" },
-      { name: "water_added_to_fpt_l", label: "Water Added to FPT (L)", placeholder: "200" },
-      { name: "rs_added_to_fpt_l", label: "RS Added to FPT (L)", placeholder: "100" },
-      { name: "net_gas_produced_m3_d", label: "Net Gas (m³/day)", placeholder: "12" },
+      { name: "ph_of_ptt", label: "pH of PTT", placeholder: "e.g: 4.8" },
+      { name: "fs_added_to_ptt_kg_d", label: "Feed Added (kg/day)", placeholder: "e.g: 100" },
+      { name: "water_added_to_ptt_l", label: "Water Added to PTT (L)", placeholder: "e.g: 200" },
+      { name: "special_culture_added_to_ptt_l", label: "Special Culture (L)", placeholder: "e.g: 0" },
+      { name: "water_added_to_fpt_l", label: "Water Added to FPT (L)", placeholder: "e.g: 200" },
+      { name: "rs_added_to_fpt_l", label: "RS Added to FPT (L)", placeholder: "e.g: 100" },
+      { name: "net_gas_produced_m3_d", label: "Net Gas (m³/day)", placeholder: "e.g: 12" },
     ],
   },
 ];
 
 const RRRFormPage = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
 
   return (

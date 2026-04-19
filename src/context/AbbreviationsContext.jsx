@@ -1,35 +1,41 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useState } from "react";
 import API from "../api/axios";
-import { useAuth } from "./AuthContext";
 
 const AbbreviationsContext = createContext();
 
 export const AbbreviationsProvider = ({ children }) => {
   const [abbreviations, setAbbreviations] = useState([]);
-  const { user } = useAuth(); // fetch only if user is logged in
+  const [loading, setLoading] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (user) {
-      API.get("/api/abbreviations")
-        .then((res) => {
-          const actualData = Array.isArray(res.data) ? res.data : (res.data?.data || []);
-          if (Array.isArray(actualData) && actualData.length > 0) {
-            const sortedData = [...actualData].sort((a, b) => Number(a.id) - Number(b.id));
-            setAbbreviations(sortedData);
-          } else {
-            console.error("Invalid or empty data received:", res.data);
-            setAbbreviations([]);
-          }
-        })
-        .catch((err) => {
-          console.error("Failed to load abbreviations:", err);
-          setAbbreviations([]);
-        });
+  const loadAbbreviations = useCallback(async () => {
+    if (loading || loaded) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await API.get("/api/abbreviations");
+      const actualData = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+      const sortedData = Array.isArray(actualData)
+        ? [...actualData].sort((a, b) => Number(a.id) - Number(b.id))
+        : [];
+
+      setAbbreviations(sortedData);
+      setLoaded(true);
+    } catch (err) {
+      setAbbreviations([]);
+      setError("Abbreviations are temporarily unavailable.");
+    } finally {
+      setLoading(false);
     }
-  }, [user]);
+  }, [loaded, loading]);
 
   return (
-    <AbbreviationsContext.Provider value={{ abbreviations }}>
+    <AbbreviationsContext.Provider
+      value={{ abbreviations, loadAbbreviations, loading, loaded, error }}
+    >
       {children}
     </AbbreviationsContext.Provider>
   );

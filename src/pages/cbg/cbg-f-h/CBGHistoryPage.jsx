@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../../../api/axios";
+import { getCBGData } from "../../../services/cbgService";
 import { useAuth } from "../../../context/AuthContext";
 import { ArrowLeft, Printer } from "lucide-react";
 import "../cbg-f-h/CBGHistoryPage.css";
@@ -100,18 +100,8 @@ const CBGHistoryPage = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const res = await API.get("/api/cbg");
-
-      let responseData = [];
-      if (res.data && Array.isArray(res.data)) {
-        responseData = res.data;
-      } else if (res.data && Array.isArray(res.data.data)) {
-        responseData = res.data.data;
-      } else if (res.data && res.data.data && Array.isArray(res.data.data.data)) {
-        responseData = res.data.data.data;
-      }
-
-      setData(responseData);
+      const allEntries = await getCBGData();
+      setData(allEntries);
     } catch (err) {
       console.error(err);
       setData([]);
@@ -148,7 +138,7 @@ const CBGHistoryPage = () => {
     if (user?.is_admin) return true;
     const enteredBy = (item.data_entered_by || "").trim().toLowerCase();
     const currentUser = (user?.client_name || "").trim().toLowerCase();
-    return enteredBy === currentUser;
+    return enteredBy.includes(currentUser);
   });
 
   const grouped = filteredData.reduce((acc, item) => {

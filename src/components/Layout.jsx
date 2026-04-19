@@ -38,10 +38,10 @@ export default function Layout({ children }) {
         
         {/* Scrollable Content Canvas */}
         <main 
-          className="flex-1 overflow-y-auto bg-transparent p-4 md:p-8" 
-          style={{ marginTop: 'var(--navbar-height)', height: 'calc(100vh - var(--navbar-height))' }}
+          className="flex-1 overflow-y-auto bg-transparent p-6 md:p-8" 
+          style={{ height: 'calc(100vh - var(--navbar-height))', marginTop: 'var(--navbar-height)' }}
         >
-          <div className="max-w-[1600px] h-full space-y-6">
+          <div className="max-w-[1200px] mx-auto h-full space-y-8">
             {children}
           </div>
         </main>

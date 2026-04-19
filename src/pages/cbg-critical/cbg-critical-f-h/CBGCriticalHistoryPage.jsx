@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../../../api/axios";
-import { useAuth } from "../../../context/AuthContext";
+import { getCBGCriticalData } from "../../../services/cbgCriticalService";
 import { ArrowLeft, Printer } from "lucide-react";
 import "./CBGCriticalHistoryPage.css";
 
@@ -57,7 +56,6 @@ const CBGCriticalHistoryPage = () => {
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const navigate = useNavigate();
-  const { user } = useAuth();
 
   const months = [
     { label: "Jan", value: 1 },
@@ -79,42 +77,11 @@ const CBGCriticalHistoryPage = () => {
     return { label: year.toString(), value: year };
   });
 
-  const handleViewMonthlyReport = () => {
-    const monthStr = selectedMonth.toString().padStart(2, "0");
-    const targetMonthYear = `${selectedYear}-${monthStr}`;
-    const monthEntries = data.filter((item) =>
-      item.entry_date.startsWith(targetMonthYear)
-    );
-    if (monthEntries.length < 30) {
-      alert(
-        `Cannot view monthly report. You only have ${monthEntries.length}/30 entries for this month.`
-      );
-      return;
-    }
-    navigate(
-      `/module/cbg-critical/monthly-report/${selectedYear}/${selectedMonth}`
-    );
-  };
-
   const fetchData = async () => {
     try {
       setLoading(true);
-      const res = await API.get("/api/cbg-critical");
-
-      let responseData = [];
-      if (res.data && Array.isArray(res.data)) {
-        responseData = res.data;
-      } else if (res.data && Array.isArray(res.data.data)) {
-        responseData = res.data.data;
-      } else if (
-        res.data &&
-        res.data.data &&
-        Array.isArray(res.data.data.data)
-      ) {
-        responseData = res.data.data.data;
-      }
-
-      setData(responseData);
+      const allEntries = await getCBGCriticalData();
+      setData(allEntries);
     } catch (err) {
       console.error("[CBG-Critical History] Fetch error:", err);
       setData([]);
@@ -139,17 +106,6 @@ const CBGCriticalHistoryPage = () => {
     }
   };
 
-  const monthStr = selectedMonth.toString().padStart(2, "0");
-  const targetPrefix = `${selectedYear}-${monthStr}`;
-
-  // const filteredByMonth = data.filter(
-  //   (item) => item.entry_date && item.entry_date.startsWith(targetPrefix)
-  // );
-
-  // Filter by user entered name (ignoring admin who sees all)
-  // 🔧 ONLY modified parts
-
-  // ─── FIX 3: USER FILTER (DO NOT HIDE DATA) ─────────────────────
   const filteredByMonth = data.filter(item => {
     if (!item.entry_date) return false;
     const d = new Date(item.entry_date);
@@ -179,7 +135,6 @@ const CBGCriticalHistoryPage = () => {
         </button>
       </div>
 
-      {/* ── Header ── */}
       <div className="cbgcritical-history-header">
         <div>
           <h1 className="cbgcritical-history-title">CBG Critical History</h1>
@@ -201,17 +156,9 @@ const CBGCriticalHistoryPage = () => {
               onChange={setSelectedYear}
             />
           </div>
-
-          <button
-            className="button cbgcritical-monthly-btn"
-            onClick={handleViewMonthlyReport}
-          >
-            📊 View Monthly Report
-          </button>
         </div>
       </div>
 
-      {/* ── Content ── */}
       {loading ? (
         <div className="cbgcritical-history-loading">⏳ Loading history...</div>
       ) : data.length === 0 ? (

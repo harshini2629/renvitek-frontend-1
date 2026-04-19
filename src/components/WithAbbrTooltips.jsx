@@ -5,7 +5,15 @@ export const TooltipSpan = ({ abbr, meaning }) => {
   const [isHovered, setIsHovered] = useState(false);
   return (
     <span 
-      style={{ position: "relative", display: "inline-block", cursor: "help", borderBottom: "1px dotted currentcolor" }}
+      style={{ 
+        position: "relative", 
+        display: "inline-block", 
+        cursor: "help", 
+        borderBottom: "2px solid #10b981",
+        color: "#10b981",
+        fontWeight: "700",
+        padding: "0 2px"
+      }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -16,19 +24,20 @@ export const TooltipSpan = ({ abbr, meaning }) => {
           bottom: "100%",
           left: "50%",
           transform: "translateX(-50%)",
-          marginBottom: "8px",
-          padding: "6px 12px",
-          backgroundColor: "var(--bg-card, #1f2937)",
-          color: "var(--text-main, #fff)",
-          border: "1px solid var(--border-color, #374151)",
-          fontSize: "12px",
-          borderRadius: "6px",
+          marginBottom: "10px",
+          padding: "8px 14px",
+          backgroundColor: "#ffffff",
+          color: "#1e293b",
+          border: "1px solid #10b981",
+          fontSize: "13px",
+          fontWeight: "600",
+          borderRadius: "8px",
           whiteSpace: "nowrap",
           zIndex: 1000,
           pointerEvents: "none",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)"
+          boxShadow: "0 10px 25px rgba(0, 0, 0, 0.2)"
         }}>
-          <strong>{abbr}:</strong> {meaning}
+          <span style={{ color: "#10b981", marginRight: "4px" }}>{abbr}:</span> {meaning}
         </span>
       )}
     </span>

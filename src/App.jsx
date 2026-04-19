@@ -4,8 +4,8 @@ import { DateProvider } from "./context/DateContext";
 import Dashboard from "./pages/dashboard/Dashboard";
 import Login from "./pages/login/Login";
 
-import RRRFormPage from "./pages/rrr/rrr-f-h/RRRFormPage";   
-import RRRHistoryPage from "./pages/rrr/rrr-f-h/RRRHistoryPage";  
+import RRRFormPage from "./pages/rrr/rrr-f-h/RRRFormPage";
+import RRRHistoryPage from "./pages/rrr/rrr-f-h/RRRHistoryPage";
 import RRRReportPage from "./pages/rrr/rrr-report/RRRReportPage";
 import RRRMonthlyReportPage from "./pages/rrr/rrr-report/RRRMonthlyReportPage";
 
@@ -22,7 +22,11 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ChangePinPage from "./pages/chnagepin/ChangePinPage";
 import AbbreviationsPage from "./pages/abbrevations/AbbreviationsPage";
 import Visuals from "./pages/visuals/Visuals";
+import HistoryHub from "./pages/history/HistoryHub";
 import ReportsPage from "./pages/reports/ReportsPage";
+import FeedPreparationFormPage from "./pages/feed-preparation/FeedPreparationFormPage";
+import FeedPreparationHistoryPage from "./pages/feed-preparation/FeedPreparationHistoryPage";
+
 
 function App() {
   return (
@@ -61,7 +65,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-          
+
           {/* VISUALS */}
           <Route
             path="/visuals"
@@ -72,12 +76,48 @@ function App() {
             }
           />
 
+          {/* HISTORY HUB */}
+          <Route
+            path="/history"
+            element={
+              <ProtectedRoute>
+                <HistoryHub />
+              </ProtectedRoute>
+            }
+          />
+
           {/* UNIFIED REPORTS PAGE */}
           <Route
             path="/reports"
             element={
               <ProtectedRoute>
                 <ReportsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* FEED PREPARATION ROUTES */}
+          <Route
+            path="/feed-prep"
+            element={
+              <ProtectedRoute>
+                <FeedPreparationFormPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/feed-prep/history"
+            element={
+              <ProtectedRoute>
+                <FeedPreparationHistoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/feed-prep/edit/:id"
+            element={
+              <ProtectedRoute>
+                <FeedPreparationFormPage />
               </ProtectedRoute>
             }
           />

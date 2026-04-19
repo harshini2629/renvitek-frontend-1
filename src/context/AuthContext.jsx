@@ -145,8 +145,12 @@ export const AuthProvider = ({ children }) => {
     setUser(updatedUser);
   };
 
+  const changePin = async (current_pin, new_pin) => {
+    return await API.post("/api/auth/change-pin", { current_pin, new_pin });
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, loading, updateUserPlant, refreshPlantInfo }}>
+    <AuthContext.Provider value={{ user, login, logout, loading, updateUserPlant, refreshPlantInfo, changePin }}>
       {children}
     </AuthContext.Provider>
   );

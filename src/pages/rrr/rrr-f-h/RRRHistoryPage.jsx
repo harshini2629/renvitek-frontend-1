@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../../../api/axios";
-import { useAuth } from "../../../context/AuthContext";
+import { getRRRData } from "../../../services/rrrService";
 import { ArrowLeft, Printer } from "lucide-react";
 import "./RRRHistoryPage.css";
 
@@ -58,7 +57,6 @@ const RRRHistoryPage = () => {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
 
   const navigate = useNavigate();
-  const { user } = useAuth();
 
   /* ────────── Dropdown Data ────────── */
   const months = [
@@ -78,6 +76,7 @@ const RRRHistoryPage = () => {
 
   const years = [
     2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030,
+    2031, 2032, 2033, 2034, 2035, 2036, 2038, 2039, 2040
   ].map((y) => ({
     label: y.toString(),
     value: y,
@@ -106,18 +105,8 @@ const RRRHistoryPage = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const res = await API.get("/api/rrr");
-
-      let responseData = [];
-      if (res.data && Array.isArray(res.data)) {
-        responseData = res.data;
-      } else if (res.data && Array.isArray(res.data.data)) {
-        responseData = res.data.data;
-      } else if (res.data && res.data.data && Array.isArray(res.data.data.data)) {
-        responseData = res.data.data.data;
-      }
-
-      setData(responseData);
+      const allEntries = await getRRRData();
+      setData(allEntries);
     } catch (err) {
       console.error(err);
       setData([]);
@@ -146,14 +135,7 @@ const RRRHistoryPage = () => {
   const grouped = data
     .filter(item => {
       const monthStr = selectedMonth.toString().padStart(2, "0");
-      const sameMonth = item.entry_date.startsWith(`${selectedYear}-${monthStr}`);
-      if (!sameMonth) return false;
-
-      // Filter by user entered name (ignoring admin who sees all)
-      if (user?.is_admin) return true;
-      const enteredBy = (item.data_entered_by || "").trim().toLowerCase();
-      const currentUser = (user?.client_name || "").trim().toLowerCase();
-      return enteredBy === currentUser;
+      return item.entry_date.startsWith(`${selectedYear}-${monthStr}`);
     })
     .reduce((acc, item) => {
       const d = item.entry_date;

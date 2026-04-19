@@ -1,0 +1,217 @@
+/* ================================================================
+   HISTORY HUB — Premium Module History Page
+================================================================ */
+
+.hub {
+    padding: 2.5rem 2.5rem 4rem;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #f8fafc 0%, #eef9f4 100%);
+}
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.hub__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding: 1.75rem 2rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(2, 44, 34, 0.06);
+}
+
+.hub__header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hub__title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #064e3b;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.hub__subtitle {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin: 0;
+    font-weight: 500;
+}
+
+.hub__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1.1rem;
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    align-self: center;
+}
+
+/* ─── Grid ───────────────────────────────────────────────────── */
+.hub__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ─── Card ───────────────────────────────────────────────────── */
+.hub__card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border: 1px solid rgba(5, 150, 105, 0.1);
+    box-shadow: 0 4px 18px rgba(2, 44, 34, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.hub__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(2, 44, 34, 0.1), 0 0 0 2px rgba(52, 211, 153, 0.25);
+}
+
+/* Top accent bar */
+.hub__card-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 22px 22px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hub__card:hover .hub__card-bar {
+    opacity: 1;
+}
+
+/* Accent bar colours per module */
+.hub__card--feed .hub__card-bar  { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+.hub__card--rrr .hub__card-bar   { background: linear-gradient(90deg, #10b981, #34d399); }
+.hub__card--cbg .hub__card-bar   { background: linear-gradient(90deg, #3b82f6, #93c5fd); }
+.hub__card--critical .hub__card-bar { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+
+/* ─── Card Top Row ───────────────────────────────────────────── */
+.hub__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Icon */
+.hub__card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hub__card-icon--feed     { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; }
+.hub__card-icon--rrr      { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #065f46; }
+.hub__card-icon--cbg      { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af; }
+.hub__card-icon--critical { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; }
+
+/* Tag pill */
+.hub__card-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.hub__card-tag--feed     { background: #fef3c7; color: #92400e; }
+.hub__card-tag--rrr      { background: #d1fae5; color: #065f46; }
+.hub__card-tag--cbg      { background: #dbeafe; color: #1e40af; }
+.hub__card-tag--critical { background: #fee2e2; color: #991b1b; }
+
+/* ─── Card Body ──────────────────────────────────────────────── */
+.hub__card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.hub__card-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.hub__card-desc {
+    font-size: 0.88rem;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ─── Card Button ────────────────────────────────────────────── */
+.hub__card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0.82rem 1.25rem;
+    background: linear-gradient(135deg, #059669, #064e3b);
+    color: white;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    letter-spacing: 0.02em;
+}
+
+.hub__card-btn:hover {
+    background: linear-gradient(135deg, #047857, #022c22);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+    transform: translateY(-1px);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .hub__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hub {
+        padding: 1.25rem 1rem 3rem;
+    }
+
+    .hub__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hub__header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
